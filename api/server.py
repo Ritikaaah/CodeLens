@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from api.analyzers.static_analyzer import analyze_file
+from api.services.ai_service import generate_ai_review
 
 
 app = FastAPI(
@@ -58,8 +59,15 @@ def review_code(request: CodeRequest):
         # Run the existing Ruff + Bandit analysis engine.
         result = analyze_file(temp_path)
 
-        # Return a consistent report to the frontend.
+        # Generate an AI explanation using Gemini.
+        ai_review = generate_ai_review(
+            request.code,
+            result["findings"]
+        )
+
+        # Add the AI review to the final report.
         result["filename"] = "submitted_code.py"
+        result["ai_review"] = ai_review
 
         return result
 
