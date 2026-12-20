@@ -1,0 +1,746 @@
+/* =================================
+   CODELENS - GLOBAL STYLES
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --background: #0d111b;
+    --sidebar: #111827;
+    --surface: #161f2e;
+    --surface-light: #1c293a;
+    --border: #29364a;
+
+    --primary: #648cff;
+    --primary-hover: #5079ee;
+
+    --text-primary: #f1f5fb;
+    --text-secondary: #9aa9bd;
+    --text-muted: #718198;
+
+    --success: #43c995;
+
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.navigation {
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(100, 140, 255, 0.12);
+    color: #8eacff;
+}
+
+.nav-link span {
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px 0;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.sidebar-bottom p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* =================================
+   STATUS INDICATOR
+================================= */
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 42px 45px;
+}
+
+.topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.topbar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.welcome-section {
+    padding: 42px 0 34px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =================================
+   WORKSPACE PANELS
+================================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.editor-panel,
+.results-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.panel-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.panel-heading p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.language-tag {
+    background: rgba(100, 140, 255, 0.12);
+    color: #91adff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+/* =================================
+   CODE EDITOR
+================================= */
+
+.editor-container {
+    background: #0c1320;
+    border: 1px solid #29364a;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.editor-toolbar {
+    height: 42px;
+    background: #141d2b;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+}
+
+.editor-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.red {
+    background: #f07878;
+}
+
+.yellow {
+    background: #e9bb65;
+}
+
+.green {
+    background: #53c995;
+}
+
+.file-name {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 340px;
+    padding: 20px;
+    resize: vertical;
+    background: transparent;
+    color: #c9d8f0;
+    border: none;
+    outline: none;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    tab-size: 4;
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+.editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.editor-footer > span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.review-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.review-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.review-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =================================
+   RESULTS PLACEHOLDER
+================================= */
+
+.results-placeholder {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.placeholder-icon {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    background: rgba(100, 140, 255, 0.12);
+    color: #8eacff;
+    border-radius: 15px;
+    font-size: 27px;
+    margin-bottom: 19px;
+}
+
+.results-placeholder h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.results-placeholder p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 240px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1050px) {
+    .main-content {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .results-placeholder {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation {
+        margin-top: 18px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0 16px 30px;
+    }
+
+    .topbar {
+        min-height: 60px;
+    }
+
+    .topbar-status {
+        font-size: 10px;
+    }
+
+    .welcome-section {
+        padding: 30px 0 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .editor-panel,
+    .results-panel {
+        padding: 16px;
+    }
+
+    textarea {
+        min-height: 270px;
+    }
+}
+
+
+/* =================================
+   DYNAMIC REVIEW RESULTS
+================================= */
+
+.review-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.result-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    margin: 22px 0 13px;
+}
+
+.finding-card,
+.ai-review-card {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.finding-title {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.severity-tag {
+    display: inline-block;
+    background: rgba(233, 187, 101, 0.12);
+    color: #e9bb65;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.finding-description,
+.finding-line {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.finding-line {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.ai-heading {
+    margin-top: 28px;
+}
+
+.ai-label {
+    color: #91adff;
+    font-size: 11px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 13px;
+}
+
+.ai-review-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.no-issues,
+.loading-message,
+.error-message {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: 12px 0;
+}
+
+.error-heading {
+    color: #f07878;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 450px) {
+    .review-summary {
+        gap: 6px;
+    }
+
+    .stat-card {
+        padding: 11px 7px;
+    }
+
+    .stat-value {
+        font-size: 19px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+    }
+}
+
+
+/* =================================
+   CODELENS - IMPROVED RESULTS UI
+================================= */
+
+/* Results container */
+.results-content {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+/* Keep results panel manageable */
+.results-panel {
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+}
+
+/* Smooth scrollbar */
+.results-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.results-panel::-webkit-scrollbar-thumb {
+    background: #394b63;
+    border-radius: 10px;
+}
+
+/* Summary cards */
+.review-summary {
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    min-width: 0;
+}
+
+.stat-value {
+    font-size: 24px;
+}
+
+/* Finding cards */
+.finding-card {
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.finding-title {
+    line-height: 1.5;
+}
+
+/* AI review */
+.ai-review-card {
+    padding: 19px;
+    margin-top: 10px;
+}
+
+.ai-review-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+/* Markdown headings */
+.ai-review-text h1,
+.ai-review-text h2,
+.ai-review-text h3,
+.ai-review-text h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin: 22px 0 10px;
+}
+
+.ai-review-text h1 {
+    font-size: 19px;
+}
+
+.ai-review-text h2 {
+    font-size: 16px;
+}
+
+.ai-review-text h3 {
+    font-size: 14px;
+}
+
+.ai-review-text p {
+    margin: 9px 0 14px;
+}
+
+.ai-review-text ul,
+.ai-review-text ol {
+    padding-left: 23px;
+    margin: 10px 0 16px;
+}
+
+.ai-review-text li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.ai-review-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Inline code */
+.ai-review-text code {
+    background: #101827;
+    color: #91adff;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+/* Code blocks */
+.ai-review-text pre {
+    background: #0c1320;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+.ai-review-text pre code {
+    background: transparent;
+    padding: 0;
+    color: #b9d2f4;
+    line-height: 1.8;
+}
+
+/* Dividers */
+.ai-review-text hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 18px 0;
+}
+
+/* Mobile layout */
+@media (max-width: 1050px) {
+    .results-panel {
+        max-height: none;
+        overflow: visible;
+    }
+}

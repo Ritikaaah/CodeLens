@@ -45,3 +45,30 @@ def test_empty_code_submission():
 
     assert response.status_code == 400
     assert response.json()["detail"] == "Code cannot be empty."
+
+
+def test_review_works_when_gemini_is_unavailable(monkeypatch):
+
+    def simulate_gemini_failure(code, findings):
+        raise RuntimeError("Gemini temporarily unavailable")
+
+    monkeypatch.setattr(
+        "api.server.generate_ai_review",
+        simulate_gemini_failure
+    )
+
+    response = client.post(
+        "/review",
+        json={
+            "code": "print('Hello CodeLens')"
+        }
+    )
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert "findings" in result
+    assert result["ai_review"] is None
+    assert result["ai_review_status"] == "unavailable"
+    assert result["ai_review_message"] is not None

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLens | AI Code Reviewer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>CodeLens</span>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <span>◷</span> Review History
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span class="status-dot"></span>
+                    <span>AI engine ready</span>
+                </div>
+                <p>CodeLens v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                </div>
+
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    All systems operational
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR DEVELOPMENT WORKSPACE</p>
+                    <h1>Code Review</h1>
+                    <p class="subtitle">
+                        Write better Python code with intelligent analysis
+                        and AI-powered insights.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Editor and Results -->
+            <section class="workspace">
+
+                <div class="editor-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Code Editor</h2>
+                            <p>Paste your Python code below</p>
+                        </div>
+
+                        <span class="language-tag">PYTHON</span>
+                    </div>
+
+                    <div class="editor-container">
+                        <div class="editor-toolbar">
+                            <span class="editor-dot red"></span>
+                            <span class="editor-dot yellow"></span>
+                            <span class="editor-dot green"></span>
+                            <span class="file-name">main.py</span>
+                        </div>
+
+                        <textarea
+                            id="code-input"
+                            placeholder="def calculate_total(price, quantity):
+    result = price * quantity
+    return result"
+                            spellcheck="false"
+                            aria-label="Python code editor"
+                        ></textarea>
+                    </div>
+
+                    <div class="editor-footer">
+                        <span>Python source code</span>
+                        <button id="review-button" class="review-button">
+                            Review Code →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Review Results</h2>
+                            <p>Your analysis will appear here</p>
+                        </div>
+                    </div>
+
+                    <div id="results-content" class="results-placeholder">
+                        <div class="placeholder-icon">⌘</div>
+                        <h3>Ready when you are</h3>
+                        <p>
+                            Submit your Python code to receive
+                            static analysis findings and AI insights.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
