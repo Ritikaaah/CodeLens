@@ -744,3 +744,103 @@ textarea::placeholder {
         overflow: visible;
     }
 }
+
+/*EXPANDABLE FINDING CARDS*/
+
+.finding-card {
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.finding-card:hover {
+    border-color: var(--primary);
+}
+
+.finding-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.finding-summary::-webkit-details-marker {
+    display: none;
+}
+
+.finding-summary::after {
+    content: "⌄";
+    color: var(--text-muted);
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+.finding-card[open] .finding-summary::after {
+    transform: rotate(180deg);
+}
+
+.finding-summary .finding-title {
+    margin: 0;
+}
+
+.finding-summary .severity-tag {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.finding-details {
+    padding: 0 15px 15px;
+    border-top: 1px solid var(--border);
+}
+
+.finding-details .finding-description {
+    margin-top: 12px;
+}
+
+/*SEVERITY LEVEL COLOURS */
+.severity-info {
+    background: rgba(100, 140, 255, 0.14);
+    color: #82a5ff;
+}
+
+.severity-low {
+    background: rgba(65, 190, 145, 0.14);
+    color: #62d6a8;
+}
+
+.severity-medium {
+    background: rgba(233, 187, 101, 0.14);
+    color: #e9bb65;
+}
+
+.severity-high {
+    background: rgba(239, 95, 95, 0.14);
+    color: #ff8585;
+}
+
+
+/*GEMINI AI STATUS*/
+.ai-status-success {
+    display: inline-block;
+    color: #62d6a8;
+    background: rgba(65, 190, 145, 0.14);
+    border: 1px solid rgba(65, 190, 145, 0.2);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ai-status-warning {
+    display: inline-block;
+    color: #e9bb65;
+    background: rgba(233, 187, 101, 0.14);
+    border: 1px solid rgba(233, 187, 101, 0.2);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}

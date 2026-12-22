@@ -92,7 +92,7 @@ function displayResults(result) {
 
     resultsContent.appendChild(summary);
 
-
+    
     // Static analysis findings.
     const findingsHeading = createElement(
         "h3",
@@ -112,7 +112,12 @@ function displayResults(result) {
         );
     } else {
         result.findings.forEach(finding => {
-            const card = createElement("div", "finding-card");
+
+            // Create an expandable card.
+            const card = createElement("details", "finding-card");
+
+            // Create the clickable heading.
+            const summary = createElement("summary", "finding-summary");
 
             const title = createElement(
                 "h4",
@@ -120,11 +125,18 @@ function displayResults(result) {
                 `${finding.tool.toUpperCase()} · ${finding.issue}`
             );
 
+            const severityLevel = finding.severity.toLowerCase();
+
             const severity = createElement(
                 "span",
-                "severity-tag",
+                `severity-tag severity-${severityLevel}`,
                 finding.severity
             );
+
+            summary.append(title, severity);
+
+            // Information visible after expanding.
+            const details = createElement("div", "finding-details");
 
             const description = createElement(
                 "p",
@@ -138,7 +150,9 @@ function displayResults(result) {
                 `Line ${finding.line}`
             );
 
-            card.append(title, severity, description, line);
+            details.append(description, line);
+
+            card.append(summary, details);
             resultsContent.appendChild(card);
         });
     }
@@ -153,10 +167,14 @@ function displayResults(result) {
 
     const aiCard = createElement("div", "ai-review-card");
 
+    const aiAvailable = result.ai_review_status === "completed";
+
     const aiLabel = createElement(
         "span",
-        "ai-label",
-        "Powered by Gemini"
+        `ai-label ${aiAvailable ? "ai-status-success" : "ai-status-warning"}`,
+        aiAvailable
+            ? "Gemini review completed"
+            : "Gemini temporarily unavailable"
     );
 
     const aiText = createElement("div", "ai-review-text");
