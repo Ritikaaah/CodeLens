@@ -4,10 +4,19 @@ from api.services import ai_service
 def test_generate_ai_review_successfully(monkeypatch):
 
     # Simulate a successful Gemini response.
-    expected_review = "The code looks good overall."
+    expected_review = {
+        "ai_review": "The code looks good overall.",
+        "ai_findings": [
+            {
+                "title": "Variable scope issue",
+                "category": "additional_bug",
+                "description": "The variable is not accessible outside its function."
+            }
+        ]
+    }
 
     fake_response = SimpleNamespace(
-        text=expected_review
+        text=ai_service.AIReviewResponse(**expected_review).model_dump_json()
     )
 
     captured = {}
@@ -24,9 +33,10 @@ def test_generate_ai_review_successfully(monkeypatch):
         class models:
 
             @staticmethod
-            def generate_content(model, contents):
+            def generate_content(model, contents, config):
                 captured["model"] = model
                 captured["contents"] = contents
+                captured["config"] = config
                 return fake_response
 
     # Replace the API key and Gemini client.
@@ -48,8 +58,11 @@ def test_generate_ai_review_successfully(monkeypatch):
         []
     )
 
-    assert result == expected_review
+    assert result["ai_review"] == expected_review["ai_review"]
+    assert result["ai_findings"] == expected_review["ai_findings"]
     assert captured["model"] == ai_service.GEMINI_MODEL
+    assert captured["config"].response_mime_type == "application/json"
+    assert captured["config"].response_schema == ai_service.AIReviewResponse
 
     assert "Overall Assessment" in captured["contents"]
     assert "Explanation of Findings" in captured["contents"]
@@ -91,7 +104,7 @@ def test_generate_ai_review_with_empty_response(monkeypatch):
         class models:
 
             @staticmethod
-            def generate_content(model, contents):
+            def generate_content(model, contents, config):
                 return fake_response
 
     monkeypatch.setattr(

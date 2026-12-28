@@ -75,10 +75,9 @@ def review_code(request: CodeRequest):
         
         # Generate an AI explanation using Gemini.
         try:
-            ai_review = generate_ai_review(
-                request.code,
-                result["findings"]
-            )
+            ai_response = generate_ai_review(request.code, result["findings"])
+            ai_review = ai_response["ai_review"]
+            ai_findings = ai_response["ai_findings"]
 
             ai_review_status = "completed"
             ai_review_message = None
@@ -87,6 +86,7 @@ def review_code(request: CodeRequest):
             logging.exception("Gemini AI review unavailable")
 
             ai_review = None
+            ai_findings = []
             ai_review_status = "unavailable"
 
             ai_review_message = (
@@ -98,6 +98,7 @@ def review_code(request: CodeRequest):
         # Add the AI review to the final report.
         result["filename"] = "submitted_code.py"
         result["ai_review"] = ai_review
+        result["ai_findings"] = ai_findings
         result["ai_review_status"] = ai_review_status
         result["ai_review_message"] = ai_review_message
 

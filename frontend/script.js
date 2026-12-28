@@ -76,6 +76,10 @@ function displayResults(result) {
             value: result.findings.filter(
                 item => item.tool === "bandit"
             ).length
+        },
+        {
+            label: "AI Observations",
+            value: result.ai_findings?.length ?? 0
         }
     ];
 
@@ -157,6 +161,49 @@ function displayResults(result) {
         });
     }
 
+    // Structured AI observations.
+    const aiFindingsHeading = createElement(
+        "h3",
+        "result-heading",
+        "AI Observations"
+    );
+
+    resultsContent.appendChild(aiFindingsHeading);
+
+    if (result.ai_findings?.length > 0) {
+        result.ai_findings.forEach(finding => {
+            const card = createElement("div", "finding-card");
+
+            const title = createElement(
+                "h4",
+                "finding-title",
+                finding.title
+            );
+
+            const category = createElement(
+                "span",
+                "severity-tag",
+                finding.category.replaceAll("_", " ")
+            );
+
+            const description = createElement(
+                "p",
+                "finding-description",
+                finding.description
+            );
+
+            card.append(title, category, description);
+            resultsContent.appendChild(card);
+        });
+    } else {
+        resultsContent.appendChild(
+            createElement(
+                "p",
+                "no-issues",
+                "No additional AI observations."
+            )
+        );
+    }
 
     // Gemini AI review.
     const aiHeading = createElement(
