@@ -1,12 +1,13 @@
 import json
 import os
-from urllib import response
+import time
 
 from dotenv import load_dotenv
 from google import genai
-from typing import Literal
-from pydantic import BaseModel
 from google.genai import types
+from google.genai.errors import ServerError
+from pydantic import BaseModel
+from typing import Literal
 
 
 # Load settings from the project's .env file.
@@ -206,14 +207,23 @@ STATIC ANALYSIS FINDINGS:
 """
 
     with genai.Client(api_key=GEMINI_API_KEY) as client:
-        response = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=AIReviewResponse
-            )
-        )
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=GEMINI_MODEL,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=AIReviewResponse
+                    )
+                )
+                break
+
+            except ServerError:
+                if attempt == 2:
+                    raise
+
+                time.sleep(2)
 
     if not response.text:
         raise RuntimeError("Gemini returned an empty response.")

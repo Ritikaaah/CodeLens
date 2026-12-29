@@ -128,3 +128,116 @@ def test_generate_ai_review_with_empty_response(monkeypatch):
 
     except RuntimeError as error:
         assert str(error) == "Gemini returned an empty response."
+
+def test_generate_ai_review_retries_after_server_error(monkeypatch):
+
+    expected_review = {
+        "ai_review": "The code looks good overall.",
+        "ai_findings": []
+    }
+
+    fake_response = SimpleNamespace(
+        text=ai_service.AIReviewResponse(**expected_review).model_dump_json()
+    )
+
+    attempts = {"count": 0}
+
+    class FakeClient:
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        class models:
+
+            @staticmethod
+            def generate_content(model, contents, config):
+                attempts["count"] += 1
+
+                if attempts["count"] == 1:
+                    raise ai_service.ServerError(
+                        503,
+                        {"message": "Service temporarily unavailable"}
+                    )
+
+                return fake_response
+
+    monkeypatch.setattr(
+        ai_service,
+        "GEMINI_API_KEY",
+        "fake-api-key"
+    )
+
+    monkeypatch.setattr(
+        ai_service.genai,
+        "Client",
+        lambda api_key: FakeClient()
+    )
+
+    monkeypatch.setattr(
+        ai_service.time,
+        "sleep",
+        lambda seconds: None
+    )
+
+    result = ai_service.generate_ai_review(
+        "print('Hello CodeLens')",
+        []
+    )
+
+    assert attempts["count"] == 2
+    assert result["ai_review"] == expected_review["ai_review"]
+    assert result["ai_findings"] == []
+
+def test_generate_ai_review_fails_after_max_retries(monkeypatch):
+
+    attempts = {"count": 0}
+
+    class FakeClient:
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        class models:
+
+            @staticmethod
+            def generate_content(model, contents, config):
+                attempts["count"] += 1
+
+                raise ai_service.ServerError(
+                    503,
+                    {"message": "Service temporarily unavailable"}
+                )
+
+    monkeypatch.setattr(
+        ai_service,
+        "GEMINI_API_KEY",
+        "fake-api-key"
+    )
+
+    monkeypatch.setattr(
+        ai_service.genai,
+        "Client",
+        lambda api_key: FakeClient()
+    )
+
+    monkeypatch.setattr(
+        ai_service.time,
+        "sleep",
+        lambda seconds: None
+    )
+
+    try:
+        ai_service.generate_ai_review(
+            "print('Hello CodeLens')",
+            []
+        )
+        assert False, "Expected ServerError"
+
+    except ai_service.ServerError:
+        assert attempts["count"] == 3
