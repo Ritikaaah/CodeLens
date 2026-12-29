@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.analyzers.static_analyzer import analyze_file
 from api.services.ai_service import generate_ai_review
@@ -29,7 +29,7 @@ app.add_middleware(
 
 
 class CodeRequest(BaseModel):
-    code: str
+    code: str = Field(max_length=100_000)
 
 
 @app.get("/")

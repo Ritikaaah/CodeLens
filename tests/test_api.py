@@ -72,3 +72,26 @@ def test_review_works_when_gemini_is_unavailable(monkeypatch):
     assert result["ai_review"] is None
     assert result["ai_review_status"] == "unavailable"
     assert result["ai_review_message"] is not None
+
+def test_whitespace_only_code_submission():
+    response = client.post(
+        "/review",
+        json={"code": "   \n\t  "}
+    )
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Code cannot be empty."
+
+def test_oversized_code_submission():
+    response = client.post(
+        "/review",
+        json={"code": "a" * 100_001}
+    )
+
+    assert response.status_code == 422
+
+def test_missing_code_field():
+    response = client.post("/review", json={})
+
+    assert response.status_code == 422
+    
