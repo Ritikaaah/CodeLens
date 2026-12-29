@@ -61,6 +61,11 @@ def run_bandit(file_path):
         str(file_path)
     ])
 
+    if output.get("errors"):
+        raise RuntimeError(
+            f"Bandit could not analyze the file: {output['errors']}"
+        )
+
     findings = []
 
     for issue in output["results"]:
@@ -87,12 +92,27 @@ def analyze_file(file_path):
         raise ValueError("Only Python files are supported.")
 
     findings = []
+    tool_errors = []
 
-    findings.extend(run_ruff(file_path))
-    findings.extend(run_bandit(file_path))
+    try:
+        findings.extend(run_ruff(file_path))
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        tool_errors.append({
+            "tool": "ruff",
+            "message": str(error)
+        })
+
+    try:
+        findings.extend(run_bandit(file_path))
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        tool_errors.append({
+            "tool": "bandit",
+            "message": str(error)
+        })
 
     return {
         "filename": file_path.name,
         "total_issues": len(findings),
-        "findings": findings
+        "findings": findings,
+        "tool_errors": tool_errors
     }

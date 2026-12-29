@@ -73,9 +73,13 @@ function displayResults(result) {
         },
         {
             label: "Security",
-            value: result.findings.filter(
-                item => item.tool === "bandit"
-            ).length
+            value: result.tool_errors?.some(
+                error => error.tool === "bandit"
+            )
+                ? "N/A"
+                : result.findings.filter(
+                    item => item.tool === "bandit"
+                ).length
         },
         {
             label: "AI Observations",
@@ -95,6 +99,44 @@ function displayResults(result) {
     });
 
     resultsContent.appendChild(summary);
+
+    // Analyzer errors.
+    if (result.tool_errors?.length > 0) {
+        const errorSection = createElement(
+            "div",
+            "analysis-warning"
+        );
+
+        const warningHeading = createElement(
+            "h4",
+            "",
+            "Partial Analysis"
+        );
+
+        const warningMessage = createElement(
+            "p",
+            "",
+            "Some analysis tools could not complete their checks:"
+        );
+
+        errorSection.append(warningHeading, warningMessage);
+
+        result.tool_errors.forEach(error => {
+            const errorMessage = createElement(
+                "p",
+                "",
+                `${error.tool.toUpperCase()}: ${
+                    error.tool === "bandit"
+                        ? "Could not analyze the file because it contains invalid Python syntax."
+                        : "Could not complete the analysis. Please try again."
+                }`
+            );
+
+            errorSection.appendChild(errorMessage);
+        });
+
+        resultsContent.appendChild(errorSection);
+    }
 
     
     // Static analysis findings.
@@ -172,7 +214,7 @@ function displayResults(result) {
 
     if (result.ai_findings?.length > 0) {
         result.ai_findings.forEach(finding => {
-            const card = createElement("div", "finding-card");
+            const card = createElement("div", "finding-card ai-observation-card");
 
             const title = createElement(
                 "h4",
